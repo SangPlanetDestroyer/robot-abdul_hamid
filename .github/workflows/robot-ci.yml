@@ -1,0 +1,25 @@
+name: robot-ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+jobs:
+  firmware:                         # LOW LEVEL
+    name: firmware (build & unit test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make -C firmware all
+      - name: Unit test
+        run: make -C firmware test
+      - name: Simulasi respon motor
+        run: make -C firmware sim
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sim-result
+          path: firmware/build/sim.csv
