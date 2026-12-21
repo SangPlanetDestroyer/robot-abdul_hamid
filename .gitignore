@@ -1,0 +1,19 @@
+# .gitignore — berkas yang TIDAK boleh masuk repositori
+# Artefak build ROS 2 / colcon
+build/
+install/
+log/
+# Artefak build firmware
+firmware/build/
+*.o
+*.elf
+*.bin
+*.hex
+# Data rekaman (dikelola DVC, bukan Git)
+*.bag
+*.db3
+# Rahasia & konfigurasi lokal
+.env
+.vscode/
+.idea/
+__pycache__/
