@@ -7,7 +7,7 @@ static float clampf(float x, float lo, float hi)
     return x;
 }
 
-void pid_init(pid_t *pid, float kp, float ki, float kd)
+void pid_init(pid_ctrl_t *pid, float kp, float ki, float kd)
 {
     pid->kp = kp;
     pid->ki = ki;
@@ -17,19 +17,19 @@ void pid_init(pid_t *pid, float kp, float ki, float kd)
     pid_reset(pid);
 }
 
-void pid_set_limits(pid_t *pid, float out_min, float out_max)
+void pid_set_limits(pid_ctrl_t *pid, float out_min, float out_max)
 {
     pid->out_min = out_min;
     pid->out_max = out_max;
 }
 
-void pid_reset(pid_t *pid)
+void pid_reset(pid_ctrl_t *pid)
 {
     pid->integral = 0.0f;
     pid->prev_error = 0.0f;
 }
 
-float pid_update(pid_t *pid, float setpoint, float measurement, float dt)
+float pid_update(pid_ctrl_t *pid, float setpoint, float measurement, float dt)
 {
     float error = setpoint - measurement;
     float derivative = 0.0f;

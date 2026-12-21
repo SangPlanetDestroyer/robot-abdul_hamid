@@ -19,14 +19,14 @@ static int failures = 0;
 
 static void test_proporsional_saja(void)
 {
-    pid_t pid;
+    pid_ctrl_t pid;
     pid_init(&pid, 0.5f, 0.0f, 0.0f);
     ASSERT_NEAR(0.25f, pid_update(&pid, 1.0f, 0.5f, 0.01f), 1e-6f);
 }
 
 static void test_integral_akumulasi(void)
 {
-    pid_t pid;
+    pid_ctrl_t pid;
     pid_init(&pid, 0.0f, 1.0f, 0.0f);
     pid_update(&pid, 1.0f, 0.0f, 0.1f);
     ASSERT_NEAR(0.2f, pid_update(&pid, 1.0f, 0.0f, 0.1f), 1e-6f);
@@ -34,7 +34,7 @@ static void test_integral_akumulasi(void)
 
 static void test_keluaran_tersaturasi(void)
 {
-    pid_t pid;
+    pid_ctrl_t pid;
     pid_init(&pid, 10.0f, 0.0f, 0.0f);
     pid_set_limits(&pid, -1.0f, 1.0f);
     ASSERT_NEAR(1.0f, pid_update(&pid, 5.0f, 0.0f, 0.01f), 1e-6f);
@@ -43,7 +43,7 @@ static void test_keluaran_tersaturasi(void)
 
 static void test_reset(void)
 {
-    pid_t pid;
+    pid_ctrl_t pid;
     pid_init(&pid, 0.0f, 1.0f, 0.0f);
     pid_update(&pid, 1.0f, 0.0f, 0.5f);
     pid_reset(&pid);

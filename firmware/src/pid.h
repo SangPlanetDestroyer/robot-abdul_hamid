@@ -10,11 +10,11 @@ typedef struct {
     float out_max;     /* batas atas keluaran  (mis. +PWM maks) */
     float integral;    /* akumulasi galat        */
     float prev_error;  /* galat langkah sebelumnya */
-} pid_t;
+} pid_ctrl_t;
 
-void  pid_init(pid_t *pid, float kp, float ki, float kd);
-void  pid_set_limits(pid_t *pid, float out_min, float out_max);
-void  pid_reset(pid_t *pid);
-float pid_update(pid_t *pid, float setpoint, float measurement, float dt);
+void  pid_init(pid_ctrl_t *pid, float kp, float ki, float kd);
+void  pid_set_limits(pid_ctrl_t *pid, float out_min, float out_max);
+void  pid_reset(pid_ctrl_t *pid);
+float pid_update(pid_ctrl_t *pid, float setpoint, float measurement, float dt);
 
 #endif /* PID_H */
