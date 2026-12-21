@@ -1,0 +1,17 @@
+#ifndef PID_H
+#define PID_H
+
+/* Pengendali PID diskrit sederhana untuk kendali kecepatan motor. */
+typedef struct {
+    float kp;          /* penguatan proporsional */
+    float ki;          /* penguatan integral     */
+    float kd;          /* penguatan derivatif    */
+    float integral;    /* akumulasi galat        */
+    float prev_error;  /* galat langkah sebelumnya */
+} pid_t;
+
+void  pid_init(pid_t *pid, float kp, float ki, float kd);
+void  pid_reset(pid_t *pid);
+float pid_update(pid_t *pid, float setpoint, float measurement, float dt);
+
+#endif /* PID_H */
