@@ -50,12 +50,47 @@ static void test_reset(void)
     ASSERT_NEAR(0.0f, pid.integral, 1e-6f);
 }
 
+static void test_anti_windup_integral_tidak_membesar(void)
+{
+    pid_ctrl_t pid;
+    int i;
+    pid_init(&pid, 1.0f, 1.0f, 0.0f);
+    pid_set_limits(&pid, -1.0f, 1.0f);
+    /* galat besar terus-menerus: aktuator mentok di batas atas */
+    for (i = 0; i < 1000; i++) {
+        pid_update(&pid, 10.0f, 0.0f, 0.01f);
+    }
+    /* tanpa anti-windup integral = 10 * 0.01 * 1000 = 100 */
+    if (pid.integral > 1.0f) {
+        printf("  GAGAL: integral windup = %f\n", pid.integral);
+        failures++;
+    }
+}
+
+static void test_anti_windup_pulih_cepat(void)
+{
+    pid_ctrl_t pid;
+    int i;
+    pid_init(&pid, 1.0f, 1.0f, 0.0f);
+    pid_set_limits(&pid, -1.0f, 1.0f);
+    for (i = 0; i < 1000; i++) {
+        pid_update(&pid, 10.0f, 0.0f, 0.01f);
+    }
+    /* setpoint tercapai: keluaran harus segera turun dari saturasi */
+    if (pid_update(&pid, 0.0f, 0.0f, 0.01f) >= 1.0f) {
+        printf("  GAGAL: keluaran masih tersaturasi setelah galat nol\n");
+        failures++;
+    }
+}
+
 int main(void)
 {
     RUN(test_proporsional_saja);
     RUN(test_integral_akumulasi);
     RUN(test_keluaran_tersaturasi);
     RUN(test_reset);
+    RUN(test_anti_windup_integral_tidak_membesar);
+    RUN(test_anti_windup_pulih_cepat);
 
     if (failures) {
         printf("%d assertion GAGAL\n", failures);
